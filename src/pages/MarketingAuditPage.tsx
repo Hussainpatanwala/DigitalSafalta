@@ -34,7 +34,7 @@ function ScoreRing({ score }: { score: number }) {
   const radius = 54;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (score / 100) * circumference;
-  const color = score >= 70 ? '#14b8a6' : score >= 45 ? '#f59e0b' : '#ef4444';
+  const color = score >= 70 ? '#E9436E' : score >= 45 ? '#f59e0b' : '#ef4444';
   return (
     <div className="relative w-36 h-36 mx-auto">
       <svg className="w-full h-full -rotate-90" viewBox="0 0 128 128">
@@ -203,9 +203,9 @@ if (!jsonStr) {
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 24px; color: #1e293b; background: #fff; }
   h1 { font-size: 28px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
   .meta { color: #64748b; font-size: 14px; margin-bottom: 32px; }
-  .score-box { background: #f0fdfa; border: 2px solid #14b8a6; border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px; }
-  .score-num { font-size: 56px; font-weight: 900; color: ${result.score >= 70 ? '#14b8a6' : result.score >= 45 ? '#d97706' : '#ef4444'}; line-height: 1; }
-  .score-label { font-size: 18px; font-weight: 700; color: ${result.score >= 70 ? '#14b8a6' : result.score >= 45 ? '#d97706' : '#ef4444'}; margin-top: 4px; }
+  .score-box { background: #FDF0F3; border: 2px solid #E9436E; border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px; }
+  .score-num { font-size: 56px; font-weight: 900; color: ${result.score >= 70 ? '#E9436E' : result.score >= 45 ? '#d97706' : '#ef4444'}; line-height: 1; }
+  .score-label { font-size: 18px; font-weight: 700; color: ${result.score >= 70 ? '#E9436E' : result.score >= 45 ? '#d97706' : '#ef4444'}; margin-top: 4px; }
   .score-exp { color: #475569; font-size: 14px; margin-top: 8px; }
   .section { border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
   .section-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; margin-bottom: 16px; }
@@ -215,12 +215,12 @@ if (!jsonStr) {
   .issue-detail { color: #475569; font-size: 14px; margin-top: 3px; line-height: 1.5; }
   .revenue { font-size: 28px; font-weight: 900; color: #d97706; margin-bottom: 8px; }
   .win { display: flex; gap: 12px; margin-bottom: 14px; }
-  .win-check { color: #14b8a6; font-weight: 900; }
+  .win-check { color: #E9436E; font-weight: 900; }
   .opp { background: #f8fafc; border-radius: 8px; padding: 14px; margin-bottom: 10px; }
   .opp-label { font-size: 11px; font-weight: 700; color: #7c3aed; margin-bottom: 4px; }
   .opp-title { font-weight: 700; color: #0f172a; font-size: 14px; }
   .opp-detail { color: #475569; font-size: 13px; margin-top: 4px; line-height: 1.5; }
-  .verdict { background: #f0fdfa; border-radius: 12px; padding: 20px; font-size: 15px; color: #0f172a; font-weight: 500; line-height: 1.6; }
+  .verdict { background: #FDF0F3; border-radius: 12px; padding: 20px; font-size: 15px; color: #0f172a; font-weight: 500; line-height: 1.6; }
   .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #94a3b8; font-size: 12px; text-align: center; }
   @media print { body { padding: 20px; } }
 </style>
