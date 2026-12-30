@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { TrendingUp } from 'lucide-react';
 import type { Lang } from '../lib/constants';
 import { getContent } from '../getContent';
 import { MobileActionBar } from './MobileActionBar';
@@ -19,9 +18,7 @@ export function Footer({ lang = 'en' }: { lang?: Lang }) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>
             <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-400 flex items-center justify-center" aria-hidden="true">
-                <TrendingUp className="w-4 h-4 text-slate-950" />
-              </div>
+              <img src="/logo-512.png" alt="" width="32" height="32" className="w-8 h-8 rounded-full" aria-hidden="true" />
               <span className="text-lg font-black">
                 <span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent">Digital</span>
                 <span className="text-white"> Safalta</span>

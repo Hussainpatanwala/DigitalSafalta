@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { X, TrendingUp, MessageCircle } from 'lucide-react';
+import { X, MessageCircle } from 'lucide-react';
 import { tealBtn, WHATSAPP_NUMBER, PHONE_NUMBER } from '../lib/constants';
 import type { Lang } from '../lib/constants';
 import { LANG_STRINGS } from '../lib/langStrings';
@@ -124,7 +124,7 @@ export function Chatbot({ lang }: { lang: Lang }) {
       <button
         onClick={() => setOpen(o => !o)}
         className="fixed bottom-20 right-4 lg:bottom-6 z-[9997] w-14 h-14 rounded-full flex items-center justify-center shadow-xl shadow-teal-500/30 focus:outline-none focus:ring-2 focus:ring-teal-400 transition-all duration-200 hover:scale-110 active:scale-95"
-        style={{ background: 'linear-gradient(135deg, #14b8a6, #06b6d4)' }}
+        style={{ background: 'linear-gradient(135deg, #E9436E, #7B3FC7)' }}
         aria-label="Open chat"
       >
         {open
@@ -138,9 +138,7 @@ export function Chatbot({ lang }: { lang: Lang }) {
           style={{ height: '480px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)' }}
         >
           <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10" style={{ background: 'rgba(20,184,166,0.15)' }}>
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-teal-500 to-cyan-400 flex items-center justify-center flex-shrink-0">
-              <TrendingUp className="w-4 h-4 text-slate-950" />
-            </div>
+            <img src="/logo-512.png" alt="" width="32" height="32" className="w-8 h-8 rounded-full flex-shrink-0" aria-hidden="true" />
             <div>
               <div className="text-white text-sm font-bold">Digital Safalta</div>
               <div className="flex items-center gap-1.5">

@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ArrowRight, TrendingUp } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { tealBtn } from '../lib/constants';
 import type { Lang } from '../lib/constants';
 import { getContent } from '../getContent';
@@ -65,9 +65,7 @@ export function Navigation({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-20">
           <Link to="/" className="flex items-center gap-2.5" aria-label={`${t.brand.name} - Home`}>
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-teal-500/30" aria-hidden="true">
-              <TrendingUp className="w-4 h-4 text-slate-950" />
-            </div>
+            <img src="/logo-512.png" alt="" width="40" height="40" className="w-10 h-10 rounded-full shadow-lg shadow-teal-500/30" aria-hidden="true" />
             <span className="text-xl font-black tracking-tight">
               <span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent">Digital</span>
               <span className="text-white"> Safalta</span>
