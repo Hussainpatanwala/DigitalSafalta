@@ -3,8 +3,8 @@ import { PHONE_NUMBER, WHATSAPP_NUMBER } from '../lib/constants';
 
 export function MobileActionBar() {
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[9998] flex justify-center items-center gap-6 px-6 py-3 bg-slate-950/95 backdrop-blur-lg border-t border-white/10 shadow-2xl shadow-black/50 lg:hidden" role="toolbar" aria-label="Quick contact">
-      <a href={`tel:${PHONE_NUMBER}`} aria-label="Call us" className="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-400 hover:bg-teal-500/25 hover:scale-110 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-slate-950">
+    <div className="fixed bottom-0 left-0 right-0 z-[9998] flex justify-center items-center gap-6 px-6 py-3 bg-white/95 backdrop-blur-lg border-t border-slate-200 shadow-2xl shadow-black/50 lg:hidden" role="toolbar" aria-label="Quick contact">
+      <a href={`tel:${PHONE_NUMBER}`} aria-label="Call us" className="flex items-center justify-center w-12 h-12 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-600 hover:bg-teal-500/25 hover:scale-110 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-slate-950">
         <Phone className="w-5 h-5" aria-hidden="true" />
       </a>
       <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className="flex items-center justify-center w-12 h-12 rounded-full border hover:scale-110 active:scale-95 transition-all duration-200 focus:outline-none" style={{ background: 'rgba(37,211,102,0.15)', borderColor: 'rgba(37,211,102,0.35)', color: '#25D366' }}>

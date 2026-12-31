@@ -13,7 +13,7 @@ export function HomeAnchorLink({ lang = 'en' }: { lang?: Lang }) {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 text-center">
       <Link
         to="/"
-        className="text-sm text-slate-500 hover:text-teal-400 transition-colors underline underline-offset-4 decoration-slate-700 hover:decoration-teal-400"
+        className="text-sm text-slate-500 hover:text-teal-600 transition-colors underline underline-offset-4 decoration-slate-700 hover:decoration-teal-400"
       >
         ← Back to our Digital Marketing Agency in Pune homepage
       </Link>

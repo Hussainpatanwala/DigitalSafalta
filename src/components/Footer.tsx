@@ -13,7 +13,7 @@ export function Footer({ lang = 'en' }: { lang?: Lang }) {
   const t = getContent(lang);
 
   return (
-    <footer className="border-t border-white/8 py-12 lg:py-16" role="contentinfo">
+    <footer className="border-t border-white/8 py-12 lg:py-16 bg-slate-950 text-slate-400" role="contentinfo">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           <div>

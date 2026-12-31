@@ -50,18 +50,18 @@ export function ExpoAdminPage() {
       <div className="pt-28 lg:pt-36 pb-20">
         <div className="max-w-sm mx-auto px-4 sm:px-6">
           <div className={`rounded-2xl p-6 ${glass}`}>
-            <h1 className="text-lg font-black text-white mb-1">Expo Checklist — Admin</h1>
+            <h1 className="text-lg font-black text-slate-900 mb-1">Expo Checklist — Admin</h1>
             <p className="text-slate-500 text-xs mb-5">Not linked anywhere public. Bookmark this URL.</p>
 
-            <div className="flex items-center gap-3 mb-5 p-3 rounded-xl bg-white/5">
+            <div className="flex items-center gap-3 mb-5 p-3 rounded-xl bg-white">
               {active === null ? (
-                <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
+                <Loader2 className="w-5 h-5 text-slate-600 animate-spin" />
               ) : active ? (
-                <ToggleRight className="w-6 h-6 text-teal-400 shrink-0" />
+                <ToggleRight className="w-6 h-6 text-teal-600 shrink-0" />
               ) : (
                 <ToggleLeft className="w-6 h-6 text-slate-500 shrink-0" />
               )}
-              <span className="text-sm font-bold text-white">
+              <span className="text-sm font-bold text-slate-900">
                 {active === null ? 'Checking status...' : active ? 'Checklist is LIVE' : 'Checklist is hidden'}
               </span>
             </div>
@@ -81,7 +81,7 @@ export function ExpoAdminPage() {
               {loading ? 'Updating...' : active ? 'Turn OFF' : 'Turn ON'}
             </button>
 
-            <button onClick={refreshStatus} className="w-full mt-2 py-2 text-xs text-slate-500 hover:text-slate-300 transition-colors">
+            <button onClick={refreshStatus} className="w-full mt-2 py-2 text-xs text-slate-500 hover:text-slate-700 transition-colors">
               Refresh status
             </button>
           </div>

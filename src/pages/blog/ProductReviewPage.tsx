@@ -46,7 +46,7 @@ export function ProductReviewPage() {
 
   if (state === 'loading') {
     return (
-      <div className="pt-28 lg:pt-36 pb-20 text-center text-slate-400">
+      <div className="pt-28 lg:pt-36 pb-20 text-center text-slate-600">
         Loading review…
       </div>
     );
@@ -55,10 +55,10 @@ export function ProductReviewPage() {
   if (state === 'not-found' || state === 'error') {
     return (
       <div className="pt-28 lg:pt-36 pb-20 text-center">
-        <p className="text-slate-400 mb-6">
+        <p className="text-slate-600 mb-6">
           {state === 'not-found' ? "This review doesn't exist or isn't published yet." : 'Something went wrong loading this review.'}
         </p>
-        <Link to="/blog/reviews" className="text-teal-400 hover:text-teal-300 font-bold">
+        <Link to="/blog/reviews" className="text-teal-600 hover:text-teal-600 font-bold">
           ← Back to all reviews
         </Link>
       </div>
@@ -74,26 +74,26 @@ export function ProductReviewPage() {
       <div className="pt-28 lg:pt-36 pb-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <Link to="/blog/reviews" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-teal-400 transition-colors mb-10">
+          <Link to="/blog/reviews" className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-teal-600 transition-colors mb-10">
             <ArrowLeft className="w-4 h-4" /> Back to Reviews
           </Link>
 
           {/* Header */}
           <div className="mb-10">
             {r.category && (
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-300 mb-4">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-600 mb-4">
                 {r.category}
               </span>
             )}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-6">
               {r.title}
             </h1>
-            <p className="text-slate-400 text-lg leading-relaxed mb-6">{r.meta_description}</p>
+            <p className="text-slate-600 text-lg leading-relaxed mb-6">{r.meta_description}</p>
 
             {(r.price_inr || r.rating) && (
-              <div className="flex items-center gap-6 text-slate-300 text-sm flex-wrap">
+              <div className="flex items-center gap-6 text-slate-700 text-sm flex-wrap">
                 {r.price_inr && (
-                  <span className="font-bold text-white text-xl">
+                  <span className="font-bold text-slate-900 text-xl">
                     ₹{r.price_inr.toLocaleString('en-IN')}
                     {r.mrp_inr && (
                       <span className="text-slate-500 line-through font-normal text-sm ml-2">
@@ -112,17 +112,17 @@ export function ProductReviewPage() {
             )}
           </div>
 
-          <div className="h-px bg-white/8 mb-10" />
+          <div className="h-px bg-white mb-10" />
 
           {/* Pros / Cons */}
           <div className="grid sm:grid-cols-2 gap-6 mb-10">
             {r.pros.length > 0 && (
               <div className={`rounded-2xl p-6 ${glass}`}>
-                <h3 className="text-sm font-black text-teal-300 uppercase tracking-wide mb-4">Pros</h3>
+                <h3 className="text-sm font-black text-teal-600 uppercase tracking-wide mb-4">Pros</h3>
                 <ul className="space-y-3">
                   {r.pros.map((pro, i) => (
-                    <li key={i} className="flex items-start gap-2 text-slate-300 text-sm leading-relaxed">
-                      <Check className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" /> {pro}
+                    <li key={i} className="flex items-start gap-2 text-slate-700 text-sm leading-relaxed">
+                      <Check className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" /> {pro}
                     </li>
                   ))}
                 </ul>
@@ -133,7 +133,7 @@ export function ProductReviewPage() {
                 <h3 className="text-sm font-black text-rose-300 uppercase tracking-wide mb-4">Cons</h3>
                 <ul className="space-y-3">
                   {r.cons.map((con, i) => (
-                    <li key={i} className="flex items-start gap-2 text-slate-300 text-sm leading-relaxed">
+                    <li key={i} className="flex items-start gap-2 text-slate-700 text-sm leading-relaxed">
                       <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" /> {con}
                     </li>
                   ))}
@@ -147,14 +147,14 @@ export function ProductReviewPage() {
             <div className="space-y-6 mb-10">
               {r.who_for && (
                 <div>
-                  <h3 className="text-white font-black mb-2">Good fit for</h3>
-                  <p className="text-slate-400 leading-relaxed">{r.who_for}</p>
+                  <h3 className="text-slate-900 font-black mb-2">Good fit for</h3>
+                  <p className="text-slate-600 leading-relaxed">{r.who_for}</p>
                 </div>
               )}
               {r.who_not_for && (
                 <div>
-                  <h3 className="text-white font-black mb-2">Skip if</h3>
-                  <p className="text-slate-400 leading-relaxed">{r.who_not_for}</p>
+                  <h3 className="text-slate-900 font-black mb-2">Skip if</h3>
+                  <p className="text-slate-600 leading-relaxed">{r.who_not_for}</p>
                 </div>
               )}
             </div>
@@ -163,14 +163,14 @@ export function ProductReviewPage() {
           {/* Verdict */}
           {r.verdict && (
             <div className="mb-10">
-              <h3 className="text-white font-black mb-2">The Verdict</h3>
-              <p className="text-slate-400 leading-relaxed">{r.verdict}</p>
+              <h3 className="text-slate-900 font-black mb-2">The Verdict</h3>
+              <p className="text-slate-600 leading-relaxed">{r.verdict}</p>
             </div>
           )}
 
           {/* Affiliate CTA */}
           <div className="rounded-2xl p-8 bg-gradient-to-br from-teal-500/15 to-cyan-500/10 border border-teal-500/25 text-center mb-6">
-            <h3 className="text-xl font-black text-white mb-4">Check current price on Amazon</h3>
+            <h3 className="text-xl font-black text-slate-900 mb-4">Check current price on Amazon</h3>
             <a
               href={r.affiliate_url}
               target="_blank"

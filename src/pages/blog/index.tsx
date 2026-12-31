@@ -269,25 +269,25 @@ export function BlogIndexPage({ lang = 'en' }: Props) {
 
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-teal-500/25 bg-teal-500/8 text-teal-300 text-xs font-semibold tracking-widest uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-teal-500/25 bg-teal-500/8 text-teal-600 text-xs font-semibold tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
               {c.badge}
             </div>
-            <h1 className="text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
+            <h1 className="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">
               {c.heading}
             </h1>
-            <p className="text-slate-400 text-lg leading-relaxed">
+            <p className="text-slate-600 text-lg leading-relaxed">
               {c.subheading}
             </p>
           </div>
 
           {/* Featured post */}
           <div className={`rounded-2xl p-8 lg:p-10 mb-8 ${glass} hover:border-teal-500/30 hover:bg-teal-500/5 transition-all duration-300`}>
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-300 mb-4">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-600 mb-4">
               {p[0].category}
             </span>
-            <h2 className="text-2xl lg:text-3xl font-black text-white mb-3 leading-tight">{p[0].title}</h2>
-            <p className="text-slate-400 leading-relaxed mb-6">{p[0].excerpt}</p>
+            <h2 className="text-2xl lg:text-3xl font-black text-slate-900 mb-3 leading-tight">{p[0].title}</h2>
+            <p className="text-slate-600 leading-relaxed mb-6">{p[0].excerpt}</p>
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-6 text-slate-500 text-sm">
                 <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" />{p[0].date}</span>
@@ -303,16 +303,16 @@ export function BlogIndexPage({ lang = 'en' }: Props) {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {p.slice(1).map((post) => (
               <article key={post.slug} className={`rounded-2xl p-6 flex flex-col ${glass} ${glassHover}`}>
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/5 border border-white/10 text-slate-400 mb-4 self-start">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600 mb-4 self-start">
                   {post.category}
                 </span>
-                <h2 className="text-base font-black text-white mb-3 leading-snug flex-1">{post.title}</h2>
-                <p className="text-slate-400 text-sm leading-relaxed mb-5 line-clamp-3">{post.excerpt}</p>
-                <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/8">
+                <h2 className="text-base font-black text-slate-900 mb-3 leading-snug flex-1">{post.title}</h2>
+                <p className="text-slate-600 text-sm leading-relaxed mb-5 line-clamp-3">{post.excerpt}</p>
+                <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-200">
                   <span className="flex items-center gap-1.5 text-slate-500 text-xs">
                     <Clock className="w-3.5 h-3.5" />{post.readTime}
                   </span>
-                  <Link to={`/blog/${post.slug}`} className="text-teal-400 hover:text-teal-300 text-sm font-bold flex items-center gap-1 transition-colors">
+                  <Link to={`/blog/${post.slug}`} className="text-teal-600 hover:text-teal-600 text-sm font-bold flex items-center gap-1 transition-colors">
                     {c.read} <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -323,8 +323,8 @@ export function BlogIndexPage({ lang = 'en' }: Props) {
           {/* Product reviews hub link */}
           <div className={`rounded-2xl p-6 lg:p-8 mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${glass}`}>
             <div>
-              <h2 className="text-lg font-black text-white mb-1">{c.reviewsHeading}</h2>
-              <p className="text-slate-400 text-sm leading-relaxed">{c.reviewsText}</p>
+              <h2 className="text-lg font-black text-slate-900 mb-1">{c.reviewsHeading}</h2>
+              <p className="text-slate-600 text-sm leading-relaxed">{c.reviewsText}</p>
             </div>
             <Link to="/blog/reviews" className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap ${tealBtn}`}>
               {c.reviewsCta} <ArrowRight className="w-4 h-4" />

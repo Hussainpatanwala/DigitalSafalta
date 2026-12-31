@@ -149,7 +149,7 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
       <a href={waHref} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 rounded-full text-sm flex items-center gap-2 ${tealBtn}`}>
         <MessageCircle className="w-4 h-4" aria-hidden="true" /> {t.cta}
       </a>
-      <a href={`tel:${PHONE_NUMBER}`} className="px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 border border-white/15 text-slate-200 hover:bg-white/5 transition-colors">
+      <a href={`tel:${PHONE_NUMBER}`} className="px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
         <Phone className="w-4 h-4" aria-hidden="true" /> {t.call}
       </a>
     </div>
@@ -161,7 +161,7 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
       <div className="pt-20 lg:pt-24">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight max-w-3xl leading-tight">{t.heading}</h1>
-          <p className="mt-5 text-slate-400 text-base lg:text-lg max-w-2xl leading-relaxed">{t.sub}</p>
+          <p className="mt-5 text-slate-600 text-base lg:text-lg max-w-2xl leading-relaxed">{t.sub}</p>
           <Cta className="mt-8" />
         </section>
 
@@ -172,9 +172,9 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
               const Icon = CATEGORY_ICONS[i];
               return (
                 <div key={c.title} className={`${glass} rounded-2xl p-6`}>
-                  <Icon className="w-6 h-6 text-teal-400 mb-3" aria-hidden="true" />
+                  <Icon className="w-6 h-6 text-teal-600 mb-3" aria-hidden="true" />
                   <h3 className="font-bold text-lg mb-1.5">{c.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{c.text}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{c.text}</p>
                 </div>
               );
             })}
@@ -188,9 +188,9 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
               const Icon = WHY_ICONS[i];
               return (
                 <div key={w.title} className="border-l-2 border-teal-500/60 pl-5">
-                  <Icon className="w-5 h-5 text-teal-400 mb-2" aria-hidden="true" />
+                  <Icon className="w-5 h-5 text-teal-600 mb-2" aria-hidden="true" />
                   <h3 className="font-bold mb-1">{w.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{w.text}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{w.text}</p>
                 </div>
               );
             })}
@@ -202,8 +202,8 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
           <ol className="space-y-3 max-w-2xl">
             {t.steps.map((s, i) => (
               <li key={i} className="flex gap-4 items-start">
-                <span className="shrink-0 w-7 h-7 rounded-full bg-teal-500/15 text-teal-400 text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
-                <span className="text-slate-300 text-sm leading-relaxed pt-0.5">{s}</span>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-teal-500/15 text-teal-600 text-sm font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+                <span className="text-slate-700 text-sm leading-relaxed pt-0.5">{s}</span>
               </li>
             ))}
           </ol>
@@ -217,9 +217,9 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
               <details key={f.question} className={`${glass} rounded-xl p-5 group`}>
                 <summary className="font-semibold cursor-pointer list-none flex justify-between gap-4">
                   {f.question}
-                  <span className="text-teal-400 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                  <span className="text-teal-600 group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
                 </summary>
-                <p className="mt-3 text-slate-400 text-sm leading-relaxed">{f.answer}</p>
+                <p className="mt-3 text-slate-600 text-sm leading-relaxed">{f.answer}</p>
               </details>
             ))}
           </div>
@@ -230,7 +230,7 @@ export function HardwarePage({ lang = 'en' }: { lang?: Lang }) {
             <h2 className="text-2xl lg:text-3xl font-black max-w-xl">{t.ctaHeading}</h2>
             <Cta className="mt-6" />
             <p className="mt-6 text-sm text-slate-500">
-              <Link to="/contact" className="hover:text-teal-400 transition-colors underline underline-offset-4">
+              <Link to="/contact" className="hover:text-teal-600 transition-colors underline underline-offset-4">
                 {lang === 'en' ? 'Or use the contact form' : lang === 'hi' ? 'या कॉन्टैक्ट फ़ॉर्म इस्तेमाल करें' : 'किंवा कॉन्टॅक्ट फॉर्म वापरा'}
               </Link>
             </p>
