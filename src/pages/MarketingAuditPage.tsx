@@ -44,8 +44,8 @@ function ScoreRing({ score }: { score: number }) {
           style={{ transition: 'stroke-dashoffset 1.2s ease' }} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-black text-white">{score}</span>
-        <span className="text-xs text-slate-400 font-medium">/100</span>
+        <span className="text-3xl font-black text-slate-900">{score}</span>
+        <span className="text-xs text-slate-600 font-medium">/100</span>
       </div>
     </div>
   );
@@ -61,7 +61,7 @@ function Section({ icon: Icon, label, color, children }: {
         <div className={`w-7 h-7 rounded-lg flex items-center justify-center ${color}`}>
           <Icon className="w-3.5 h-3.5" />
         </div>
-        <span className="text-xs font-black uppercase tracking-wider text-slate-400">{label}</span>
+        <span className="text-xs font-black uppercase tracking-wider text-slate-600">{label}</span>
       </div>
       {children}
     </div>
@@ -310,7 +310,7 @@ if (!jsonStr) {
   };
 
   const scoreLabel = result ? result.score >= 70 ? 'Strong' : result.score >= 45 ? 'Average' : 'Underperforming' : '';
-  const scoreLabelColor = result ? result.score >= 70 ? 'text-teal-400' : result.score >= 45 ? 'text-amber-400' : 'text-red-400' : '';
+  const scoreLabelColor = result ? result.score >= 70 ? 'text-teal-600' : result.score >= 45 ? 'text-amber-400' : 'text-red-400' : '';
 
   return (
     <>
@@ -322,25 +322,25 @@ if (!jsonStr) {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center mb-10">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-300 mb-5">Free Tool</span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight mb-4">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-600 mb-5">Free Tool</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4">
               Marketing Audit in{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400">30 Seconds</span>
             </h1>
-            <p className="text-slate-400 text-lg leading-relaxed max-w-xl mx-auto">
+            <p className="text-slate-600 text-lg leading-relaxed max-w-xl mx-auto">
               Paste your website or social media link. Get a senior strategist-level audit — score, issues, revenue leaks, and a growth plan — instantly.
             </p>
           </div>
 
           <div className={`rounded-2xl p-6 mb-4 ${glass}`}>
-            <label className="block text-sm font-bold text-white mb-2">Website URL or Instagram Username</label>
+            <label className="block text-sm font-bold text-slate-900 mb-2">Website URL or Instagram Username</label>
             <div className="flex gap-3">
               <input
                 type="text" value={url}
                 onChange={e => setUrl(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && !loading && handleAudit()}
                 placeholder="yourpage  or  @yourpage  or  https://yourbusiness.com"
-                className="flex-1 px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500/50 transition-all"
+                className="flex-1 px-4 py-3.5 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500/50 transition-all"
                 disabled={loading}
               />
               <button onClick={handleAudit} disabled={loading}
@@ -351,7 +351,7 @@ if (!jsonStr) {
             </div>
 
             <button onClick={() => setShowContext(v => !v)}
-              className="mt-3 flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors">
+              className="mt-3 flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-700 transition-colors">
               {showContext ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
               Add business context (optional — improves accuracy)
             </button>
@@ -359,7 +359,7 @@ if (!jsonStr) {
               <textarea value={businessContext} onChange={e => setBusinessContext(e.target.value)}
                 placeholder="e.g. We're a Pune-based dental clinic, 5 years old, mainly walk-in patients, no ads running currently..."
                 rows={3}
-                className="mt-2 w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500/50 transition-all resize-none"
+                className="mt-2 w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500/50 transition-all resize-none"
                 disabled={loading} />
             )}
 
@@ -377,18 +377,18 @@ if (!jsonStr) {
           {loading && (
             <div className={`rounded-2xl p-10 ${glass} text-center`}>
               <div className="w-10 h-10 border-2 border-teal-500/30 border-t-teal-400 rounded-full animate-spin mx-auto mb-4" />
-              <p className="text-white font-bold mb-1">Analysing your business...</p>
-              <p className="text-slate-400 text-sm">Running a full digital marketing audit. This takes about 15–20 seconds.</p>
+              <p className="text-slate-900 font-bold mb-1">Analysing your business...</p>
+              <p className="text-slate-600 text-sm">Running a full digital marketing audit. This takes about 15–20 seconds.</p>
             </div>
           )}
 
           {result && (
             <div ref={resultRef} className="space-y-5">
               <div className={`rounded-2xl p-6 ${glass} text-center`}>
-                <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-4">Overall Marketing Score</p>
+                <p className="text-xs font-black uppercase tracking-wider text-slate-600 mb-4">Overall Marketing Score</p>
                 <ScoreRing score={result.score} />
                 <p className={`text-lg font-black mt-3 ${scoreLabelColor}`}>{scoreLabel}</p>
-                <p className="text-slate-400 text-sm mt-1 max-w-sm mx-auto">{result.scoreExplanation}</p>
+                <p className="text-slate-600 text-sm mt-1 max-w-sm mx-auto">{result.scoreExplanation}</p>
               </div>
 
               <Section icon={AlertTriangle} label="Critical Issues — Top 3" color="bg-red-500/15 text-red-400">
@@ -397,8 +397,8 @@ if (!jsonStr) {
                     <div key={i} className="flex gap-3">
                       <span className="text-red-400 font-black text-sm shrink-0 mt-0.5">{i + 1}.</span>
                       <div>
-                        <p className="text-white font-bold text-sm">{issue.title}</p>
-                        <p className="text-slate-400 text-sm mt-0.5 leading-relaxed">{issue.detail}</p>
+                        <p className="text-slate-900 font-bold text-sm">{issue.title}</p>
+                        <p className="text-slate-600 text-sm mt-0.5 leading-relaxed">{issue.detail}</p>
                       </div>
                     </div>
                   ))}
@@ -407,17 +407,17 @@ if (!jsonStr) {
 
               <Section icon={TrendingUp} label="Lost Revenue Estimate" color="bg-amber-500/15 text-amber-400">
                 <p className="text-2xl font-black text-amber-400 mb-2">{result.lostRevenue.range}</p>
-                <p className="text-slate-400 text-sm leading-relaxed">{result.lostRevenue.reasoning}</p>
+                <p className="text-slate-600 text-sm leading-relaxed">{result.lostRevenue.reasoning}</p>
               </Section>
 
-              <Section icon={Zap} label="Quick Wins — Low Effort, High Impact" color="bg-teal-500/15 text-teal-400">
+              <Section icon={Zap} label="Quick Wins — Low Effort, High Impact" color="bg-teal-500/15 text-teal-600">
                 <div className="space-y-4">
                   {result.quickWins.map((win, i) => (
                     <div key={i} className="flex gap-3">
-                      <span className="text-teal-400 font-black text-sm shrink-0 mt-0.5">✓</span>
+                      <span className="text-teal-600 font-black text-sm shrink-0 mt-0.5">✓</span>
                       <div>
-                        <p className="text-white font-bold text-sm">{win.title}</p>
-                        <p className="text-slate-400 text-sm mt-0.5 leading-relaxed">{win.detail}</p>
+                        <p className="text-slate-900 font-bold text-sm">{win.title}</p>
+                        <p className="text-slate-600 text-sm mt-0.5 leading-relaxed">{win.detail}</p>
                       </div>
                     </div>
                   ))}
@@ -431,38 +431,38 @@ if (!jsonStr) {
                     { label: '🔍 SEO', data: result.growthOpportunities.seo },
                     { label: '📱 Social / Content', data: result.growthOpportunities.social },
                   ].map((item, i) => (
-                    <div key={i} className="rounded-xl bg-white/3 border border-white/8 p-4">
+                    <div key={i} className="rounded-xl bg-white border border-slate-200 p-4">
                       <p className="text-xs font-bold text-violet-400 mb-1">{item.label}</p>
-                      <p className="text-white font-bold text-sm">{item.data.title}</p>
-                      <p className="text-slate-400 text-sm mt-1 leading-relaxed">{item.data.detail}</p>
+                      <p className="text-slate-900 font-bold text-sm">{item.data.title}</p>
+                      <p className="text-slate-600 text-sm mt-1 leading-relaxed">{item.data.detail}</p>
                     </div>
                   ))}
                 </div>
               </Section>
 
-              <Section icon={Users} label="Competitive Gap" color="bg-cyan-500/15 text-cyan-400">
-                <p className="text-slate-300 text-sm leading-relaxed">{result.competitiveGap}</p>
+              <Section icon={Users} label="Competitive Gap" color="bg-cyan-500/15 text-cyan-600">
+                <p className="text-slate-700 text-sm leading-relaxed">{result.competitiveGap}</p>
               </Section>
 
-              <Section icon={Award} label="Final Verdict" color="bg-teal-500/15 text-teal-400">
-                <p className="text-white text-base leading-relaxed font-medium">{result.finalVerdict}</p>
+              <Section icon={Award} label="Final Verdict" color="bg-teal-500/15 text-teal-600">
+                <p className="text-slate-900 text-base leading-relaxed font-medium">{result.finalVerdict}</p>
               </Section>
 
               <div className="rounded-2xl p-6 bg-gradient-to-br from-teal-500/15 to-cyan-500/10 border border-teal-500/25 text-center">
-                <h3 className="text-lg font-black text-white mb-2">Want help fixing these issues?</h3>
-                <p className="text-slate-400 text-sm mb-5">Digital Safalta helps Pune businesses fix exactly these problems. Free consultation, no obligation.</p>
+                <h3 className="text-lg font-black text-slate-900 mb-2">Want help fixing these issues?</h3>
+                <p className="text-slate-600 text-sm mb-5">Digital Safalta helps Pune businesses fix exactly these problems. Free consultation, no obligation.</p>
                 <div className="flex flex-wrap gap-3 justify-center">
                   <a href="/contact" className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold ${tealBtn}`}>
                     Talk to Us — Free
                   </a>
                   <button
                     onClick={handleDownload}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-all">
                     <Download className="w-3.5 h-3.5" /> Download Report
                   </button>
                   <button
                     onClick={() => { setResult(null); setUrl(''); setBusinessContext(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-all">
                     <RotateCcw className="w-3.5 h-3.5" /> Audit Another
                   </button>
                 </div>

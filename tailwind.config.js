@@ -10,6 +10,7 @@ export default {
       //   cyan    -> purple  (gradient partner)
       //   emerald -> orange  (focus rings, scrollbar, progress bars)
       colors: {
+        canvas: '#FAF8F5',
         teal: {
           50: '#FDF0F3', 100: '#FCE3E9', 200: '#F9CAD6', 300: '#F5AABE', 400: '#EE7292',
           500: '#E9436E', 600: '#C23B62', 700: '#9B3356', 800: '#782C4B', 900: '#552540', 950: '#3B2038',

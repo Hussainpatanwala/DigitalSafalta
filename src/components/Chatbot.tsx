@@ -137,10 +137,10 @@ export function Chatbot({ lang }: { lang: Lang }) {
           className="fixed bottom-36 right-4 lg:bottom-24 z-[9996] w-[340px] max-w-[calc(100vw-2rem)] rounded-2xl shadow-2xl shadow-black/50 flex flex-col overflow-hidden"
           style={{ height: '480px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)' }}
         >
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10" style={{ background: 'rgba(20,184,166,0.15)' }}>
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200" style={{ background: 'rgba(20,184,166,0.15)' }}>
             <img src="/logo-512.png" alt="" width="32" height="32" className="w-8 h-8 rounded-full flex-shrink-0" aria-hidden="true" />
             <div>
-              <div className="text-white text-sm font-bold">Digital Safalta</div>
+              <div className="text-slate-900 text-sm font-bold">Digital Safalta</div>
               <div className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-emerald-400 text-xs">Online</span>
@@ -154,7 +154,7 @@ export function Chatbot({ lang }: { lang: Lang }) {
                 <div className={`max-w-[80%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
                   msg.from === 'user'
                     ? 'bg-teal-500 text-slate-950 font-medium rounded-br-sm'
-                    : 'bg-white/8 text-slate-200 rounded-bl-sm border border-white/10'
+                    : 'bg-white text-slate-700 rounded-bl-sm border border-slate-200'
                 }`}>
                   {msg.text}
                 </div>
@@ -167,7 +167,7 @@ export function Chatbot({ lang }: { lang: Lang }) {
                   <button
                     key={i}
                     onClick={() => opts.next(i, txt)}
-                    className="text-left px-3.5 py-2.5 rounded-xl text-sm text-teal-300 border border-teal-500/30 bg-teal-500/8 hover:bg-teal-500/20 hover:border-teal-500/50 transition-all duration-150 focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    className="text-left px-3.5 py-2.5 rounded-xl text-sm text-teal-600 border border-teal-500/30 bg-teal-500/8 hover:bg-teal-500/20 hover:border-teal-500/50 transition-all duration-150 focus:outline-none focus:ring-1 focus:ring-teal-500"
                   >
                     {txt}
                   </button>
@@ -195,24 +195,24 @@ export function Chatbot({ lang }: { lang: Lang }) {
                 </a>
                 <a
                   href={`tel:${PHONE_NUMBER}`}
-                  className="block text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-white/15 text-slate-300 hover:bg-white/8 transition-all duration-200"
+                  className="block text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all duration-200"
                 >
                   {t.call}
                 </a>
                 <button
                   onClick={handleCopyEmail}
-                  className="block text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-white/15 text-slate-300 hover:bg-white/8 transition-all duration-200"
+                  className="block text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all duration-200"
                 >
                   {emailCopied ? t.emailCopied : t.email}
                 </button>
                 {emailCopied && (
-                  <p className="text-xs text-teal-400 text-center -mt-1 px-2">
+                  <p className="text-xs text-teal-600 text-center -mt-1 px-2">
                     {t.emailCopiedDetail}
                   </p>
                 )}
                 <button
                   onClick={restart}
-                  className="text-center text-xs text-slate-500 hover:text-slate-300 transition-colors mt-1"
+                  className="text-center text-xs text-slate-500 hover:text-slate-700 transition-colors mt-1"
                 >
                   ↩ {t.restart}
                 </button>

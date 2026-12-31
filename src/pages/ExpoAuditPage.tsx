@@ -150,7 +150,7 @@ export function ExpoAuditPage() {
   };
 
   const tierColor = (tier: string) =>
-    tier === 'Growth Ready' ? 'text-teal-400' : tier === 'Growth Opportunity' ? 'text-amber-400' : 'text-red-400';
+    tier === 'Growth Ready' ? 'text-teal-600' : tier === 'Growth Opportunity' ? 'text-amber-400' : 'text-red-400';
 
   return (
     <>
@@ -160,27 +160,27 @@ export function ExpoAuditPage() {
 
           {status === 'checking' && (
             <div className="text-center py-20">
-              <Loader2 className="w-8 h-8 text-teal-400 animate-spin mx-auto" />
+              <Loader2 className="w-8 h-8 text-teal-600 animate-spin mx-auto" />
             </div>
           )}
 
           {status === 'inactive' && (
             <div className={`rounded-2xl p-10 text-center ${glass}`}>
-              <h1 className="text-2xl font-black text-white mb-2">Business Growth Audit</h1>
-              <p className="text-slate-400">This audit isn't running right now — check back at our next event, or ask our team directly.</p>
+              <h1 className="text-2xl font-black text-slate-900 mb-2">Business Growth Audit</h1>
+              <p className="text-slate-600">This audit isn't running right now — check back at our next event, or ask our team directly.</p>
             </div>
           )}
 
           {(status === 'form' || status === 'submitting') && (
             <>
               <div className="text-center mb-8">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-300 mb-4">Free — 10 Minutes</span>
-                <h1 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-3">Business Growth Audit</h1>
-                <p className="text-slate-400">Answer honestly — get your Business Health Score, top growth opportunities, and a free tools kit instantly.</p>
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-600 mb-4">Free — 10 Minutes</span>
+                <h1 className="text-3xl sm:text-4xl font-black text-slate-900 leading-tight mb-3">Business Growth Audit</h1>
+                <p className="text-slate-600">Answer honestly — get your Business Health Score, top growth opportunities, and a free tools kit instantly.</p>
               </div>
 
               <div className={`rounded-2xl p-6 mb-5 ${glass}`}>
-                <h2 className="text-sm font-black text-white uppercase tracking-wider mb-4">Your Details</h2>
+                <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-4">Your Details</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                   <input className={inputCls} placeholder="Your name *" value={name} onChange={e => setName(e.target.value)} />
                   <input className={inputCls} placeholder="Company / Business name *" value={company} onChange={e => setCompany(e.target.value)} />
@@ -200,7 +200,7 @@ export function ExpoAuditPage() {
               {SECTIONS.map(section => (
                 <div key={section.key} className={`rounded-2xl p-6 mb-4 ${glass}`}>
                   <div className="flex items-center justify-between mb-3">
-                    <h2 className="text-sm font-black text-white uppercase tracking-wider">{section.title}</h2>
+                    <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider">{section.title}</h2>
                     <span className="text-xs text-slate-500 font-bold">/{section.max}</span>
                   </div>
                   <div className="space-y-2">
@@ -208,11 +208,11 @@ export function ExpoAuditPage() {
                       const checked = !!answers[item.id];
                       return (
                         <button key={item.id} type="button" onClick={() => toggle(item.id)}
-                          className="w-full flex items-center gap-3 text-left px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors">
+                          className="w-full flex items-center gap-3 text-left px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
                           {checked
-                            ? <CheckCircle2 className="w-5 h-5 text-teal-400 shrink-0" />
+                            ? <CheckCircle2 className="w-5 h-5 text-teal-600 shrink-0" />
                             : <Circle className="w-5 h-5 text-slate-600 shrink-0" />}
-                          <span className={`text-sm ${checked ? 'text-white' : 'text-slate-400'}`}>{item.label}</span>
+                          <span className={`text-sm ${checked ? 'text-slate-900' : 'text-slate-600'}`}>{item.label}</span>
                         </button>
                       );
                     })}
@@ -241,21 +241,21 @@ export function ExpoAuditPage() {
             <div className="space-y-5">
               <div className={`rounded-2xl p-8 text-center ${glass}`}>
                 <Award className={`w-10 h-10 mx-auto mb-3 ${tierColor(result.tier)}`} />
-                <p className="text-xs font-black uppercase tracking-wider text-slate-400 mb-2">Your Business Health Score</p>
-                <p className="text-5xl font-black text-white mb-2">{result.total}<span className="text-xl text-slate-500">/100</span></p>
+                <p className="text-xs font-black uppercase tracking-wider text-slate-600 mb-2">Your Business Health Score</p>
+                <p className="text-5xl font-black text-slate-900 mb-2">{result.total}<span className="text-xl text-slate-500">/100</span></p>
                 <p className={`text-lg font-black ${tierColor(result.tier)}`}>{result.tier}</p>
               </div>
 
               <div className={`rounded-2xl p-6 ${glass}`}>
-                <h2 className="text-sm font-black text-white uppercase tracking-wider mb-4">Section Breakdown</h2>
+                <h2 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-4">Section Breakdown</h2>
                 <div className="space-y-3">
                   {SECTIONS.map(s => (
                     <div key={s.key}>
                       <div className="flex justify-between text-sm mb-1">
-                        <span className="text-slate-300">{s.title}</span>
-                        <span className="text-slate-400">{result.breakdown[s.key as keyof Scores['breakdown']]} / {s.max}</span>
+                        <span className="text-slate-700">{s.title}</span>
+                        <span className="text-slate-600">{result.breakdown[s.key as keyof Scores['breakdown']]} / {s.max}</span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-white overflow-hidden">
                         <div className="h-full bg-gradient-to-r from-teal-500 to-cyan-500"
                           style={{ width: `${(result.breakdown[s.key as keyof Scores['breakdown']] / s.max) * 100}%` }} />
                       </div>
@@ -265,9 +265,9 @@ export function ExpoAuditPage() {
               </div>
 
               <div className="rounded-2xl p-6 bg-gradient-to-br from-teal-500/15 to-cyan-500/10 border border-teal-500/25 text-center">
-                <h3 className="text-lg font-black text-white mb-2">Want the full breakdown + free tools kit?</h3>
-                <p className="text-slate-400 text-sm mb-5">Our team will scan the QR code shared at the stand and follow up with your detailed report.</p>
-                <button onClick={reset} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all">
+                <h3 className="text-lg font-black text-slate-900 mb-2">Want the full breakdown + free tools kit?</h3>
+                <p className="text-slate-600 text-sm mb-5">Our team will scan the QR code shared at the stand and follow up with your detailed report.</p>
+                <button onClick={reset} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-all">
                   <RotateCcw className="w-3.5 h-3.5" /> Next Visitor
                 </button>
               </div>

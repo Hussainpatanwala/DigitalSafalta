@@ -111,21 +111,36 @@ function Layout() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Scroll reveal: [data-reveal] elements fade in once when they reach the
+  // viewport. IntersectionObserver is cheap (no per-scroll work), and the
+  // MutationObserver picks up content that appears after lazy-loaded routes.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      }),
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+    );
+    const observeAll = () =>
+      document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)').forEach((el) => io.observe(el));
+    observeAll();
+    const mo = new MutationObserver(observeAll);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, []);
+
   const activeLang = lang ?? 'en';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white antialiased overflow-x-hidden pb-[72px] lg:pb-0">
+    <div className="min-h-screen bg-canvas text-slate-900 antialiased overflow-x-hidden pb-[72px] lg:pb-0">
       {showPicker && <LanguagePicker onSelect={handleLangSelect} />}
 
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-teal-500 focus:text-slate-950 focus:px-4 focus:py-2 focus:rounded-lg">
         Skip to main content
       </a>
-
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-40 left-1/3 w-[600px] h-[600px] bg-teal-500/6 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 -right-20 w-96 h-96 bg-violet-500/7 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl" />
-      </div>
 
       <Navigation
         isMenuOpen={isMenuOpen}

@@ -117,7 +117,7 @@ function YesNoField({
 }) {
   return (
     <div>
-      <span className="block text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{label}</span>
+      <span className="block text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{label}</span>
       <div className="flex gap-4">
         {(['yes', 'no'] as const).map((opt) => (
           <label key={opt} className="flex items-center gap-2 cursor-pointer select-none">
@@ -130,9 +130,9 @@ function YesNoField({
               onChange={() => onChange(name, opt)}
               required
               disabled={disabled}
-              className="w-4 h-4 border-slate-600 bg-slate-800 text-teal-500 focus:ring-teal-500 focus:ring-offset-slate-950 cursor-pointer"
+              className="w-4 h-4 border-slate-600 bg-slate-100 text-teal-600 focus:ring-teal-500 focus:ring-offset-slate-950 cursor-pointer"
             />
-            <span className="text-sm text-slate-300">{opt === 'yes' ? yesLabel : noLabel}</span>
+            <span className="text-sm text-slate-700">{opt === 'yes' ? yesLabel : noLabel}</span>
           </label>
         ))}
       </div>
@@ -205,67 +205,67 @@ export function Contact({ lang = 'en' }: { lang?: Lang }) {
   const submitting = formStatus === 'submitting';
 
   return (
-    <section id="contact" className="pt-2 pb-6 lg:pt-2 lg:pb-8 relative" aria-labelledby="contact-heading">
+    <section data-reveal id="contact" className="pt-2 pb-6 lg:pt-2 lg:pb-8 relative" aria-labelledby="contact-heading">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
         <div className="w-[700px] h-72 bg-teal-500/8 rounded-full blur-3xl" />
       </div>
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 lg:items-start">
           <div className="text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-teal-500/25 bg-teal-500/8 text-teal-300 text-xs font-semibold tracking-widest uppercase">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full border border-teal-500/25 bg-teal-500/8 text-teal-600 text-xs font-semibold tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" aria-hidden="true" />
               {s.eyebrow}
             </div>
             <h1 id="contact-heading" className="text-3xl lg:text-4xl font-black tracking-tight mb-4">{t.title}</h1>
-            <p className="text-slate-400 text-base leading-relaxed max-w-lg mx-auto lg:mx-0">{t.description}</p>
+            <p className="text-slate-600 text-base leading-relaxed max-w-lg mx-auto lg:mx-0">{t.description}</p>
           </div>
           <div className={`rounded-3xl p-4 lg:p-5 relative overflow-hidden ${glass} shadow-2xl shadow-black/40`}>
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-teal-400/30 to-transparent" aria-hidden="true" />
             <form onSubmit={handleFormSubmit} className="space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label htmlFor="contact-first-name" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.firstNameLabel}</label>
+                  <label htmlFor="contact-first-name" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.firstNameLabel}</label>
                   <input id="contact-first-name" type="text" name="first_name" value={formData.first_name} onChange={handleInputChange} placeholder={s.firstNamePlaceholder} required disabled={submitting} className={inputCls} />
                 </div>
                 <div>
-                  <label htmlFor="contact-last-name" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.lastNameLabel}</label>
+                  <label htmlFor="contact-last-name" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.lastNameLabel}</label>
                   <input id="contact-last-name" type="text" name="last_name" value={formData.last_name} onChange={handleInputChange} placeholder={s.lastNamePlaceholder} required disabled={submitting} className={inputCls} />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label htmlFor="contact-email" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.emailLabel}</label>
+                  <label htmlFor="contact-email" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.emailLabel}</label>
                   <input id="contact-email" type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="you@example.com" required disabled={submitting} className={inputCls} />
                 </div>
                 <div>
-                  <label htmlFor="contact-phone" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.phoneLabel}</label>
+                  <label htmlFor="contact-phone" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.phoneLabel}</label>
                   <input id="contact-phone" type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="+91 98765 43210" disabled={submitting} className={inputCls} />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label htmlFor="contact-company" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.companyLabel}</label>
+                  <label htmlFor="contact-company" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.companyLabel}</label>
                   <input id="contact-company" type="text" name="company_name" value={formData.company_name} onChange={handleInputChange} placeholder={s.companyPlaceholder} required disabled={submitting} className={inputCls} />
                 </div>
                 <div>
-                  <label htmlFor="contact-website" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.websiteLabel}</label>
+                  <label htmlFor="contact-website" className="flex items-end min-h-[2.25rem] text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.websiteLabel}</label>
                   <input id="contact-website" type="url" name="website_url" value={formData.website_url} onChange={handleInputChange} placeholder={s.websitePlaceholder} disabled={submitting} className={inputCls} />
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-white/10">
-                <p className="text-xs font-bold text-teal-300/80 tracking-widest uppercase mb-3 mt-2">{s.questionnaireHeading}</p>
+              <div className="pt-2 border-t border-slate-200">
+                <p className="text-xs font-bold text-teal-600/80 tracking-widest uppercase mb-3 mt-2">{s.questionnaireHeading}</p>
                 <div className="space-y-3">
                   <YesNoField id="paid-ads" name="runs_paid_ads" label={s.paidAdsQ} value={formData.runs_paid_ads} onChange={handleRadioChange} yesLabel={s.yesLabel} noLabel={s.noLabel} disabled={submitting} />
                   <YesNoField id="newsletters" name="sends_newsletters" label={s.newslettersQ} value={formData.sends_newsletters} onChange={handleRadioChange} yesLabel={s.yesLabel} noLabel={s.noLabel} disabled={submitting} />
                   <YesNoField id="social" name="posts_social_regularly" label={s.socialQ} value={formData.posts_social_regularly} onChange={handleRadioChange} yesLabel={s.yesLabel} noLabel={s.noLabel} disabled={submitting} />
 
                   <div>
-                    <label htmlFor="contact-channel" className="block text-xs font-bold text-slate-400 tracking-widest uppercase mb-1.5">{s.channelLabel}</label>
-                    <select id="contact-channel" name="main_marketing_channel" value={formData.main_marketing_channel} onChange={handleInputChange} required disabled={submitting} className={`${inputCls} bg-slate-900`}>
-                      <option value="" disabled className="bg-slate-900 text-slate-400">{s.channelPlaceholder}</option>
+                    <label htmlFor="contact-channel" className="block text-xs font-bold text-slate-600 tracking-widest uppercase mb-1.5">{s.channelLabel}</label>
+                    <select id="contact-channel" name="main_marketing_channel" value={formData.main_marketing_channel} onChange={handleInputChange} required disabled={submitting} className={`${inputCls} bg-white`}>
+                      <option value="" disabled className="bg-white text-slate-600">{s.channelPlaceholder}</option>
                       {CHANNEL_VALUES.map((value) => (
-                        <option key={value} value={value} className="bg-slate-900 text-white">{s.channelLabels[value]}</option>
+                        <option key={value} value={value} className="bg-white text-slate-900">{s.channelLabels[value]}</option>
                       ))}
                     </select>
                   </div>
@@ -280,20 +280,20 @@ export function Contact({ lang = 'en' }: { lang?: Lang }) {
                   type="checkbox"
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-800 text-teal-500 focus:ring-teal-500 focus:ring-offset-slate-950 cursor-pointer"
+                  className="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-100 text-teal-600 focus:ring-teal-500 focus:ring-offset-slate-950 cursor-pointer"
                 />
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-600">
                   I agree to the{' '}
-                  <Link to="/terms" className="underline hover:text-slate-300" onClick={(e) => e.stopPropagation()}>Terms of Service</Link>{' '}
+                  <Link to="/terms" className="underline hover:text-slate-700" onClick={(e) => e.stopPropagation()}>Terms of Service</Link>{' '}
                   and{' '}
-                  <Link to="/privacy" className="underline hover:text-slate-300" onClick={(e) => e.stopPropagation()}>Privacy Policy</Link>.
+                  <Link to="/privacy" className="underline hover:text-slate-700" onClick={(e) => e.stopPropagation()}>Privacy Policy</Link>.
                 </span>
               </label>
               <button
                 type="submit"
                 disabled={submitting || !agreed || formStatus === 'success'}
                 className={`w-full py-2.5 rounded-xl text-base font-bold flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 focus:ring-offset-slate-950 ${
-                  submitting || !agreed ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
+                  submitting || !agreed ? 'bg-slate-700 text-slate-600 cursor-not-allowed'
                   : formStatus === 'success'  ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 cursor-default'
                   : tealBtn
                 }`}

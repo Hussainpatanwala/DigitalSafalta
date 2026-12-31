@@ -129,19 +129,19 @@ export function ServicePage({
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Back */}
-          <Link to="/services" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-teal-400 transition-colors mb-10">
+          <Link to="/services" className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-teal-600 transition-colors mb-10">
             <ArrowLeft className="w-4 h-4" /> {s.allServices}
           </Link>
 
           {/* Hero */}
           <div className="mb-12">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-300 mb-5">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/15 border border-teal-500/25 text-teal-600 mb-5">
               {category}
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-6">
               {heroHeadline}
             </h1>
-            <p className="text-slate-400 text-lg leading-relaxed mb-8 max-w-2xl">
+            <p className="text-slate-600 text-lg leading-relaxed mb-8 max-w-2xl">
               {heroSubheading}
             </p>
             <div className="flex flex-wrap gap-3">
@@ -158,7 +158,7 @@ export function ServicePage({
                     href={waLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-all"
                   >
                     <Phone className="w-4 h-4" /> {s.whatsapp}
                   </a>
@@ -167,28 +167,28 @@ export function ServicePage({
             </div>
           </div>
 
-          <div className="h-px bg-white/8 mb-12" />
+          <div className="h-px bg-white mb-12" />
 
           {/* Two-col: What it is + Why it matters */}
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             <div className={`rounded-2xl p-6 ${glass}`}>
-              <h2 className="text-lg font-black text-white mb-3">{s.whatIsIt}</h2>
-              <p className="text-slate-400 text-sm leading-relaxed">{whatItIs}</p>
+              <h2 className="text-lg font-black text-slate-900 mb-3">{s.whatIsIt}</h2>
+              <p className="text-slate-600 text-sm leading-relaxed">{whatItIs}</p>
             </div>
             <div className={`rounded-2xl p-6 ${glass}`}>
-              <h2 className="text-lg font-black text-white mb-3">{s.whyMatters}</h2>
-              <p className="text-slate-400 text-sm leading-relaxed">{whyItMatters}</p>
+              <h2 className="text-lg font-black text-slate-900 mb-3">{s.whyMatters}</h2>
+              <p className="text-slate-600 text-sm leading-relaxed">{whyItMatters}</p>
             </div>
           </div>
 
           {/* What's Included */}
           <div className="mb-12">
-            <h2 className="text-2xl font-black text-white mb-6">{s.whatsIncluded}</h2>
+            <h2 className="text-2xl font-black text-slate-900 mb-6">{s.whatsIncluded}</h2>
             <div className={`rounded-2xl p-6 ${glass}`}>
               <ul className="grid sm:grid-cols-2 gap-3">
                 {includes.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-300">
-                    <Check className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                  <li key={i} className="flex items-start gap-3 text-sm text-slate-700">
+                    <Check className="w-4 h-4 text-teal-600 mt-0.5 shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -198,12 +198,12 @@ export function ServicePage({
 
           {/* Benefits */}
           <div className="mb-12">
-            <h2 className="text-2xl font-black text-white mb-6">{s.whatToExpect}</h2>
+            <h2 className="text-2xl font-black text-slate-900 mb-6">{s.whatToExpect}</h2>
             <div className="grid sm:grid-cols-2 gap-5">
               {benefits.map((b, i) => (
                 <div key={i} className={`rounded-2xl p-6 ${glass} hover:border-teal-500/30 hover:bg-teal-500/5 transition-all`}>
-                  <h3 className="text-base font-bold text-white mb-2">{b.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{b.description}</p>
+                  <h3 className="text-base font-bold text-slate-900 mb-2">{b.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{b.description}</p>
                 </div>
               ))}
             </div>
@@ -214,9 +214,9 @@ export function ServicePage({
             <div className="mb-12 rounded-2xl p-6 bg-gradient-to-br from-teal-500/10 to-cyan-500/5 border border-teal-500/20">
               <div className="flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                  <p className="text-xs font-bold text-teal-400 uppercase tracking-wider mb-1">{s.startingFrom}</p>
-                  <p className="text-3xl font-black text-white">{price}</p>
-                  {priceNote && <p className="text-slate-400 text-sm mt-1">{priceNote}</p>}
+                  <p className="text-xs font-bold text-teal-600 uppercase tracking-wider mb-1">{s.startingFrom}</p>
+                  <p className="text-3xl font-black text-slate-900">{price}</p>
+                  {priceNote && <p className="text-slate-600 text-sm mt-1">{priceNote}</p>}
                 </div>
                 {useWhatsApp ? (
                   <a href={waLink} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold ${tealBtn}`}>
@@ -235,7 +235,7 @@ export function ServicePage({
           {postingPlans && postingPlans.length > 0 && (
             <div className="mb-12">
               {postingPlansHeading && (
-                <h2 className="text-2xl font-black text-white mb-6">{postingPlansHeading}</h2>
+                <h2 className="text-2xl font-black text-slate-900 mb-6">{postingPlansHeading}</h2>
               )}
               <div className="grid sm:grid-cols-3 gap-5">
                 {postingPlans.map((plan, i) => (
@@ -247,15 +247,15 @@ export function ServicePage({
                         : glass
                     }`}
                   >
-                    <h3 className="text-base font-black text-white mb-1">{plan.name}</h3>
+                    <h3 className="text-base font-black text-slate-900 mb-1">{plan.name}</h3>
                     <div className="mb-4">
-                      <span className="text-2xl font-black text-white">{plan.price}</span>
-                      <span className="text-slate-400 text-sm ml-1">{plan.period}</span>
+                      <span className="text-2xl font-black text-slate-900">{plan.price}</span>
+                      <span className="text-slate-600 text-sm ml-1">{plan.period}</span>
                     </div>
                     <ul className="space-y-2 flex-1">
                       {plan.features.map((f, fi) => (
-                        <li key={fi} className="flex items-start gap-2 text-sm text-slate-300">
-                          <Check className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                        <li key={fi} className="flex items-start gap-2 text-sm text-slate-700">
+                          <Check className="w-4 h-4 text-teal-600 mt-0.5 shrink-0" />
                           {f}
                         </li>
                       ))}
@@ -269,12 +269,12 @@ export function ServicePage({
           {/* Daily Post Plan */}
           {dailyPlan && (
             <div className="mb-12 rounded-2xl p-6 bg-gradient-to-br from-teal-500/10 to-cyan-500/5 border border-teal-500/20">
-              <h3 className="text-lg font-black text-white mb-2">{dailyPlan.title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed mb-4">{dailyPlan.description}</p>
+              <h3 className="text-lg font-black text-slate-900 mb-2">{dailyPlan.title}</h3>
+              <p className="text-slate-600 text-sm leading-relaxed mb-4">{dailyPlan.description}</p>
               <ul className="grid sm:grid-cols-2 gap-2 mb-5">
                 {dailyPlan.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-slate-300">
-                    <Check className="w-4 h-4 text-teal-400 mt-0.5 shrink-0" />
+                  <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                    <Check className="w-4 h-4 text-teal-600 mt-0.5 shrink-0" />
                     {f}
                   </li>
                 ))}
@@ -293,24 +293,24 @@ export function ServicePage({
           {/* FAQ */}
           {faqs.length > 0 && (
             <div className="mb-12">
-              <h2 className="text-2xl font-black text-white mb-6">{s.faqHeading}</h2>
+              <h2 className="text-2xl font-black text-slate-900 mb-6">{s.faqHeading}</h2>
               <div className="space-y-4">
                 {faqs.map((faq, i) => (
                   <div key={i} className={`rounded-2xl p-6 ${glass}`}>
-                    <h3 className="text-base font-bold text-white mb-2">{faq.question}</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">{faq.answer}</p>
+                    <h3 className="text-base font-bold text-slate-900 mb-2">{faq.question}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{faq.answer}</p>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          <div className="h-px bg-white/8 mb-10" />
+          <div className="h-px bg-white mb-10" />
 
           {/* CTA */}
           <div className="rounded-2xl p-8 bg-gradient-to-br from-teal-500/15 to-cyan-500/10 border border-teal-500/25 text-center">
-            <h3 className="text-xl font-black text-white mb-3">{ctaHeadline}</h3>
-            <p className="text-slate-400 text-sm mb-6">{s.ctaSubtext}</p>
+            <h3 className="text-xl font-black text-slate-900 mb-3">{ctaHeadline}</h3>
+            <p className="text-slate-600 text-sm mb-6">{s.ctaSubtext}</p>
             <div className="flex flex-wrap gap-3 justify-center">
               {useWhatsApp ? (
                 <a href={waLink} target="_blank" rel="noopener noreferrer" className={ctaBase}>
@@ -325,7 +325,7 @@ export function ServicePage({
                     href={waLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-all"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-900 hover:bg-slate-50 transition-all"
                   >
                     <Phone className="w-4 h-4" /> {s.whatsappCta}
                   </a>

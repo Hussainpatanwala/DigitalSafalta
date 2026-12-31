@@ -68,7 +68,7 @@ export function TrainingPage({ lang = 'en' }: { lang?: Lang }) {
       <div className="pt-20 lg:pt-24">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight max-w-3xl leading-tight">{t.heading}</h1>
-          <p className="mt-5 text-slate-400 text-base lg:text-lg max-w-2xl leading-relaxed">{t.sub}</p>
+          <p className="mt-5 text-slate-600 text-base lg:text-lg max-w-2xl leading-relaxed">{t.sub}</p>
         </section>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
@@ -76,13 +76,13 @@ export function TrainingPage({ lang = 'en' }: { lang?: Lang }) {
             {t.programs.map((p, i) => {
               const Icon = ICONS[i];
               return (
-                <Link key={p.title} to={LINKS[i]} className={`${glass} rounded-2xl p-7 flex flex-col hover:bg-white/8 hover:border-white/20 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500`}>
-                  <Icon className="w-6 h-6 text-teal-400 mb-4" aria-hidden="true" />
+                <Link key={p.title} to={LINKS[i]} className={`${glass} rounded-2xl p-7 flex flex-col hover:bg-slate-50 hover:border-slate-200 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500`}>
+                  <Icon className="w-6 h-6 text-teal-600 mb-4" aria-hidden="true" />
                   <h2 className="text-xl font-bold mb-2">{p.title}</h2>
-                  <p className="text-slate-400 text-sm leading-relaxed flex-1">{p.text}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed flex-1">{p.text}</p>
                   <div className="mt-5 flex items-center justify-between text-sm">
-                    <span className="font-bold text-white">{p.price} <span className="text-slate-500 font-normal">· {p.meta}</span></span>
-                    <span className="text-teal-400 font-semibold">{t.details}</span>
+                    <span className="font-bold text-slate-900">{p.price} <span className="text-slate-500 font-normal">· {p.meta}</span></span>
+                    <span className="text-teal-600 font-semibold">{t.details}</span>
                   </div>
                 </Link>
               );
@@ -93,12 +93,12 @@ export function TrainingPage({ lang = 'en' }: { lang?: Lang }) {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className={`${glass} rounded-3xl p-8 lg:p-12`}>
             <h2 className="text-2xl font-black">{t.ctaHeading}</h2>
-            <p className="mt-2 text-slate-400 text-sm">{t.ctaText}</p>
+            <p className="mt-2 text-slate-600 text-sm">{t.ctaText}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={waHref} target="_blank" rel="noopener noreferrer" className={`px-6 py-3 rounded-full text-sm flex items-center gap-2 ${tealBtn}`}>
                 <MessageCircle className="w-4 h-4" aria-hidden="true" /> {t.cta}
               </a>
-              <a href={`tel:${PHONE_NUMBER}`} className="px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 border border-white/15 text-slate-200 hover:bg-white/5 transition-colors">
+              <a href={`tel:${PHONE_NUMBER}`} className="px-6 py-3 rounded-full text-sm font-bold flex items-center gap-2 border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
                 <Phone className="w-4 h-4" aria-hidden="true" /> {t.call}
               </a>
             </div>

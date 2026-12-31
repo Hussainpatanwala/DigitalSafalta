@@ -20,7 +20,7 @@ export function Navigation({
 
   const LangSwitcher = ({ className = '' }: { className?: string }) => (
     <div
-      className={`inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-white/5 ${className}`}
+      className={`inline-flex items-center gap-1 p-1 rounded-xl border border-slate-200 bg-white ${className}`}
       role="group"
       aria-label="Select language"
     >
@@ -31,7 +31,7 @@ export function Navigation({
           aria-pressed={lang === l.code}
           aria-label={`Switch to ${l.label}`}
           className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-teal-500 ${
-            lang === l.code ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
+            lang === l.code ? 'bg-teal-500 text-slate-950' : 'text-slate-600 hover:text-white'
           }`}
         >
           {l.label}
@@ -52,14 +52,14 @@ export function Navigation({
   ];
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-sm font-medium tracking-wide transition-colors ${isActive ? 'text-teal-400' : 'text-slate-400 hover:text-white'}`;
+    `text-sm font-medium tracking-wide transition-colors ${isActive ? 'text-teal-600' : 'text-slate-600 hover:text-slate-900'}`;
 
   const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `block py-2 text-sm font-medium transition-colors ${isActive ? 'text-teal-400' : 'text-slate-400 hover:text-white'}`;
+    `block py-2 text-sm font-medium transition-colors ${isActive ? 'text-teal-600' : 'text-slate-600 hover:text-slate-900'}`;
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-slate-950/90 backdrop-blur-lg border-b border-white/8 shadow-lg shadow-black/30' : 'bg-transparent'}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-lg shadow-black/30' : 'bg-transparent'}`}
       role="navigation" aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -68,7 +68,7 @@ export function Navigation({
             <img src="/logo-512.png" alt="" width="40" height="40" className="w-10 h-10 rounded-full shadow-lg shadow-teal-500/30" aria-hidden="true" />
             <span className="text-xl font-black tracking-tight">
               <span className="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent">Digital</span>
-              <span className="text-white"> Safalta</span>
+              <span className="text-slate-900"> Safalta</span>
             </span>
           </Link>
 
@@ -86,7 +86,7 @@ export function Navigation({
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 rounded-lg border border-white/10 text-slate-400 hover:text-white hover:border-white/20 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500"
+            className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-200 transition-all focus:outline-none focus:ring-2 focus:ring-teal-500"
             aria-expanded={isMenuOpen} aria-controls="mobile-menu"
             aria-label={isMenuOpen ? t.ui.closeMenu : t.ui.openMenu}
           >
@@ -96,7 +96,7 @@ export function Navigation({
       </div>
 
       <div id="mobile-menu" className={`lg:hidden overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0'}`} aria-hidden={!isMenuOpen}>
-        <div className="bg-slate-950/95 backdrop-blur-lg border-t border-white/8 px-4 py-5 space-y-3">
+        <div className="bg-white/95 backdrop-blur-lg border-t border-slate-200 px-4 py-5 space-y-3">
           <LangSwitcher className="mb-1" />
           {NAV_ITEMS.map(item => (
             <NavLink key={item.to} to={item.to} onClick={onNavClick} className={mobileLinkClass}>
